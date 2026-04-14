@@ -1,23 +1,227 @@
 # Xurya Project Management System
 
-**SaaS Manajemen Proyek PLTS untuk PT Xurya Daya Indonesia**
+A comprehensive full-stack project management system for Xurya renewable energy projects.
 
-Platform manajemen proyek PLTS (Pembangkit Listrik Tenaga Surya) enterprise yang menyelaraskan seluruh divisi internal beserta pihak eksternal dalam satu sistem terpusat.
+## 🚀 Features
 
-## Teknologi
+### Frontend (React + Vite + Tailwind CSS)
+- **Modern UI/UX** with Framer Motion animations
+- **Responsive Design** with mobile-first approach
+- **Role-based Access Control** with protected routes
+- **Real-time Notifications** and updates
+- **Interactive Dashboard** with KPI charts
+- **Project Management** with phase tracking
+- **Task Management** with assignment and tracking
+- **Document Management** with file uploads
+- **Team Collaboration** with comments and updates
 
-- **Frontend**: React.js (Vite) dengan Tailwind CSS
-- **Backend**: Node.js (Express)
-- **Database**: MySQL (XAMPP)
+### Backend (Node.js + Express + MySQL)
+- **RESTful API** with comprehensive endpoints
+- **JWT Authentication** with refresh tokens
+- **Role-based Authorization** (RBAC)
+- **Database Management** with optimized queries
+- **File Upload** with secure handling
+- **Error Handling** with proper logging
+- **CORS Configuration** for frontend integration
 
-## Project Structure
+### Modules
+- **Project Management**: Full project lifecycle tracking
+- **Task Management**: Assignment, tracking, and completion
+- **SCM**: Supply chain and vendor management
+- **Engineering**: Design and analysis tools
+- **Commercial**: Contracts and financial management
+- **EPC Portal**: Contractor management interface
+- **Client Portal**: Stakeholder access
+- **Vendor Portal**: Supplier management
+- **Government Relations**: Permit and compliance tracking
+- **E&S QHSE**: Environmental and safety management
+
+## 🛠️ Technology Stack
+
+### Frontend
+- **React 18** with functional components
+- **Vite** for fast development
+- **Tailwind CSS** for styling
+- **Framer Motion** for animations
+- **Recharts** for data visualization
+- **Lucide React** for icons
+- **Axios** for API calls
+- **React Router** for navigation
+
+### Backend
+- **Node.js** with Express.js
+- **MySQL** with optimized schema
+- **JWT** for authentication
+- **bcrypt** for password hashing
+- **cors** for cross-origin requests
+- **helmet** for security
+- **morgan** for logging
+- **compression** for performance
+
+## 📦 Installation
+
+### Prerequisites
+- Node.js 16+ 
+- MySQL 8.0+
+- npm or yarn
+
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Backend Setup
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### Database Setup
+```bash
+mysql -u root -p xurya_pm < setup_db_clean.sql
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+Create `.env` files in both frontend and backend directories:
+
+**Frontend (.env)**
+```
+VITE_API_URL=http://localhost:3000/api
+```
+
+**Backend (.env)**
+```
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=xurya_pm
+JWT_SECRET=your-secret-key
+```
+
+## 🌐 Access Points
+
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000/api
+- **Health Check**: http://localhost:3000/health
+
+## 👤 Default Users
+
+### Admin Access
+- **Email**: admin@xurya.com
+- **Password**: admin123
+- **Role**: Super Admin
+
+## 📊 Project Structure
 
 ```
 Xurya_PM/
-|-- backend/
-|   |-- setup_db.sql          # Struktur database lengkap
-|   |-- db_init.js            # Script inisialisasi database
-|   |-- .env                  # Konfigurasi environment
+├── frontend/                 # React frontend application
+│   ├── src/
+│   │   ├── components/       # Reusable UI components
+│   │   ├── contexts/        # React contexts
+│   │   ├── pages/           # Page components
+│   │   ├── hooks/           # Custom hooks
+│   │   └── utils/           # Utility functions
+│   ├── public/              # Static assets
+│   └── package.json
+├── backend/                  # Node.js backend application
+│   ├── controllers/          # API controllers
+│   ├── routes/              # API routes
+│   ├── middleware/          # Express middleware
+│   ├── config/              # Configuration files
+│   └── scripts/             # Database scripts
+├── infrastructure/            # DevOps and deployment
+│   ├── deployment/          # Deployment scripts
+│   └── backup/             # Backup scripts
+└── README.md                # This file
+```
+
+## 🔐 Security Features
+
+- **JWT Authentication** with refresh tokens
+- **Password Hashing** with bcrypt
+- **Role-based Access Control** (RBAC)
+- **CORS Protection** with whitelist
+- **Rate Limiting** for API protection
+- **Input Validation** and sanitization
+- **SQL Injection Prevention** with prepared statements
+
+## 📈 Performance Optimizations
+
+- **Database Indexing** for fast queries
+- **Response Compression** for faster loading
+- **Static Asset Caching** 
+- **Lazy Loading** for components
+- **Code Splitting** for smaller bundles
+- **Image Optimization** and compression
+
+## 🧪 Testing
+
+### API Testing
+```bash
+cd backend
+npm test
+```
+
+### Frontend Testing
+```bash
+cd frontend
+npm test
+```
+
+## 🚀 Deployment
+
+### Development
+- Frontend: Vite dev server (port 5173)
+- Backend: Node.js server (port 3000)
+- Database: MySQL (port 3306)
+
+### Production
+- Frontend: Static files on web server
+- Backend: Node.js with PM2
+- Database: MySQL with replication
+
+## 📝 API Documentation
+
+### Authentication Endpoints
+- `POST /api/auth/login` - User login
+- `POST /api/auth/register` - User registration
+- `GET /api/auth/me` - Get current user
+- `POST /api/auth/logout` - User logout
+
+### Project Endpoints
+- `GET /api/data/projects` - Get all projects
+- `POST /api/data/projects` - Create project
+- `PUT /api/data/projects/:id` - Update project
+- `DELETE /api/data/projects/:id` - Delete project
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit pull request
+
+## 📄 License
+
+This project is proprietary to Xurya Renewable Energy.
+
+## 📞 Support
+
+For support and questions:
+- **Email**: support@xurya.com
+- **Documentation**: Available in `/docs` folder
+
+---
+
+**Built with ❤️ for Xurya Renewable Energy**
 |   |-- package.json          # Dependencies backend
 |   |-- server.js             # Entry point backend
 |   |-- config/               # Konfigurasi aplikasi
